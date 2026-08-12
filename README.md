@@ -26,9 +26,11 @@ This file is hand-maintained and load-bearing. It is not generated, and a releas
 nothing here — releases and distribution are deliberately decoupled.
 
 **Do not add a `version` key to the plugin entry.** Its absence is a functional requirement,
-not a stylistic one: when a plugin entry carries a version, the CLI stops recording a
-`gitCommitSha` for the install and compares version strings instead. A constant version
-string then makes `claude plugin update` report success while delivering nothing — the exact
+not a stylistic one. `claude plugin update` compares **version strings**. With no `version`
+key the CLI records the plugin's **commit SHA** as its version, so the string changes with
+every commit and the comparison detects the update. Add a constant `version` and the string
+never changes, so the comparison always comes back equal — the update short-circuits, reports
+"already at the latest version", and exits 0 having delivered nothing. That is the exact
 defect this channel was created to fix
 ([jikig-ai/soleur#7471](https://github.com/jikig-ai/soleur/issues/7471)).
 
